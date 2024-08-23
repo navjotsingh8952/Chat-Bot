@@ -5,9 +5,11 @@ import json
 import pickle
 import random
 import threading
+import tkinter as tk
 
 import nltk
 import numpy as np
+from PIL import Image, ImageTk
 from keras.models import load_model
 from nltk.stem import WordNetLemmatizer
 
@@ -79,21 +81,13 @@ def send():
     ChatLog.config(state=tk.NORMAL)
 
     ChatLog.insert(tk.END, "You: " + msg + '\n\n', "user")
-    #
-    # ChatLog.config(state=tk.NORMAL)
-    # ChatLog.config(foreground="#442265", font=("Verdana", 12))
-    # ChatLog.insert(tk.END, "You: " + msg + '\n\n')
 
     res = chatbot_response(msg)
-    # ChatLog.config(foreground="#3498DB", font=("Verdana", 12))
-    # ChatLog.insert(tk.END, "Bot: " + res + '\n\n')
-    #
-    # ChatLog.config(state=tk.DISABLED)
-    # ChatLog.yview(tk.END)
     ChatLog.insert(tk.END, "Bot: " + res + '\n\n', "bot")
 
     ChatLog.config(state=tk.DISABLED)
     ChatLog.yview(tk.END)
+
 
 def mic_operation():
     global is_recording, thread, stop_event
@@ -117,13 +111,12 @@ def mic_operation():
 
 if __name__ == '__main__':
     lemmatizer = WordNetLemmatizer()
-    model = load_model('res/chatbot_model.h5')
-    intents = json.loads(open('res/intents.json').read())
-    words = pickle.load(open('res/words.pkl', 'rb'))
-    classes = pickle.load(open('res/classes.pkl', 'rb'))
+    res_path = "res1"
+    model = load_model(f'{res_path}/chatbot_model.h5')
+    intents = json.loads(open(f'{res_path}/output.json').read())
+    words = pickle.load(open(f'{res_path}/words.pkl', 'rb'))
+    classes = pickle.load(open(f'{res_path}/classes.pkl', 'rb'))
     is_recording = False
-    import tkinter as tk
-    from PIL import Image, ImageTk  # You need to install Pillow: pip install pillow
 
     # Initialize the main window
     base = tk.Tk()

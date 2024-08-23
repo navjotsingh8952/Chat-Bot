@@ -15,7 +15,8 @@ words = []
 classes = []
 documents = []
 ignore_words = ['?', '!']
-data_file = open('res/intents.json').read()
+res_path = "res1"
+data_file = open(f'{res_path}/output.json').read()
 intents = json.loads(data_file)
 
 for intent in intents['intents']:
@@ -44,8 +45,8 @@ print(len(classes), "classes", classes)
 # words = all words, vocabulary
 print(len(words), "unique lemmatized words", words)
 
-pickle.dump(words, open('res/words.pkl', 'wb'))
-pickle.dump(classes, open('res/classes.pkl', 'wb'))
+pickle.dump(words, open(f'{res_path}/words.pkl', 'wb'))
+pickle.dump(classes, open(f'{res_path}/classes.pkl', 'wb'))
 
 # create our training data
 training = []
@@ -94,6 +95,6 @@ model.compile(loss='categorical_crossentropy',
 # fitting and saving the model
 hist = model.fit(np.array(train_x), np.array(train_y),
                  epochs=200, batch_size=5, verbose=1)
-model.save('res/chatbot_model.h5', hist)
+model.save(f'{res_path}/chatbot_model.h5', hist)
 
 print("model created")
